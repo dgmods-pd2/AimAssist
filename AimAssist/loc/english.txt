@@ -1,0 +1,18 @@
+{
+	"dg_aa_menu_title": "Aim Assist [DG Fork]",
+	"dg_aa_menu_desc": "Casual ADS Aim Assist settings.",
+	"dg_aa_enabled_title": "Enable Aim Assist",
+	"dg_aa_enabled_desc": "Toggle aim assist on or off.",
+	"dg_aa_ads_only_title": "ADS Only",
+	"dg_aa_ads_only_desc": "Only activate while aiming down sights.",
+	"dg_aa_snap_only_title": "Initial Snap Only",
+	"dg_aa_snap_only_desc": "Smoothly snaps for the first 0.25s on ADS, leaving manual aim free afterwards.",
+	"dg_aa_bone_title": "Target Bone",
+	"dg_aa_bone_desc": "Choose whether aim assist targets the chest or head.",
+	"dg_aa_bone_chest": "Chest",
+	"dg_aa_bone_head": "Head",
+	"dg_aa_fov_title": "Cone Angle (FOV)",
+	"dg_aa_fov_desc": "How close to the crosshair an enemy must be to snap.",
+	"dg_aa_strength_title": "Snap Speed",
+	"dg_aa_strength_desc": "How fast and smooth the camera snaps to the target."
+}

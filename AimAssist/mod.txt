@@ -1,0 +1,22 @@
+{
+	"blt_version": 2,
+	"name": "Aim Assist [DG Fork]",
+	"description": "Auxiliar de mira casual estilo console/CoD: encaixa suavemente a mira no alvo ao mirar (ADS) com verificacao de linha de visao e menu configuravel.",
+	"author": "DG",
+	"contact": "https://github.com/dgmods-pd2/AimAssist",
+	"version": "1.0.0",
+	"priority": 1,
+	"color": "0.2 0.85 0.4",
+	"updates": [
+		{
+			"identifier": "AimAssist",
+			"host": {
+				"meta": "https://raw.githubusercontent.com/dgmods-pd2/AimAssist/main/updates/meta.json"
+			}
+		}
+	],
+	"hooks": [
+		{ "hook_id": "lib/managers/menumanager", "script_path": "lua/menumanager.lua" },
+		{ "hook_id": "lib/units/cameras/fpcameraplayerbase", "script_path": "lua/fpcameraplayerbase.lua" }
+	]
+}

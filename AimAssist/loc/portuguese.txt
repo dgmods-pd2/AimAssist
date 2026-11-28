@@ -1,0 +1,18 @@
+{
+	"dg_aa_menu_title": "Aim Assist [DG Fork]",
+	"dg_aa_menu_desc": "Configuracoes do auxiliar de mira casual (Snap ao mirar / ADS).",
+	"dg_aa_enabled_title": "Ativar Aim Assist",
+	"dg_aa_enabled_desc": "Liga ou desliga o auxiliar de mira.",
+	"dg_aa_ads_only_title": "Apenas ao Mirar (ADS)",
+	"dg_aa_ads_only_desc": "So ativa quando voce segura o botao de mirar.",
+	"dg_aa_snap_only_title": "Apenas Encaixe Inicial (Snap)",
+	"dg_aa_snap_only_desc": "Encaixa suavemente nos primeiros 0.25s ao mirar, deixando o controle livre depois.",
+	"dg_aa_bone_title": "Alvo da Mira",
+	"dg_aa_bone_desc": "Escolha se a mira puxa para o peito (mais natural) ou cabeca.",
+	"dg_aa_bone_chest": "Peito",
+	"dg_aa_bone_head": "Cabeca",
+	"dg_aa_fov_title": "Angulo do Cone (FOV)",
+	"dg_aa_fov_desc": "Quao perto do centro da tela o inimigo precisa estar para encaixar.",
+	"dg_aa_strength_title": "Velocidade do Encaixe",
+	"dg_aa_strength_desc": "Controla o quao rapido e suave a mira encaixa no alvo."
+}
