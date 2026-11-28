@@ -9,8 +9,8 @@ _G.DGAimAssist = {
 		ads_only = true,
 		snap_only = true,
 		target_bone = 1, -- 1 = Chest (Spine2), 2 = Head
-		fov_deg = 8,
-		strength = 18,
+		fov_deg = 10,
+		strength = 20,
 		max_distance = 3500
 	},
 	_was_ads = false,
@@ -65,8 +65,8 @@ function AA:find_best_target(cam_pos, cam_fwd)
 
 	local gstate = managers.groupai and managers.groupai:state()
 	local max_dis = self.settings.max_distance or 3500
-	local max_ang = self.settings.fov_deg or 8
-	local slot_mask = managers.slot:get_mask("world_geometry", "vehicles")
+	local max_ang = self.settings.fov_deg or 10
+	local slot_mask = managers.slot:get_mask("world_geometry")
 
 	local best_unit, best_pos, best_ang
 	for _, u_data in pairs(enemies) do
@@ -119,7 +119,7 @@ function AA:apply_camera_assist(cam_base, dt)
 	local now = TimerManager:game():time()
 
 	if in_ads and not self._was_ads then
-		self._snap_until = now + 0.25
+		self._snap_until = now + 0.35
 		self._locked_unit = nil
 	elseif not in_ads then
 		self._locked_unit = nil
@@ -133,10 +133,10 @@ function AA:apply_camera_assist(cam_base, dt)
 		return
 	end
 
-	local cam_pos = cam_base._parent_unit and cam_base._parent_unit:position() or (player:camera() and player:camera():position())
-	local cam_rot = Rotation(cam_base._camera_properties.spin, cam_base._camera_properties.pitch, 0)
-	local cam_fwd = cam_rot:y()
-	if not cam_pos then
+	local cam = player:camera()
+	local cam_pos = cam and cam:position()
+	local cam_fwd = cam and cam:forward()
+	if not cam_pos or not cam_fwd then
 		return
 	end
 
@@ -172,10 +172,20 @@ function AA:apply_camera_assist(cam_base, dt)
 
 	local dy = angle_diff(desired_yaw, cur_yaw)
 	local dp = angle_diff(desired_pitch, cur_pitch)
-	local step = math.min(1.0, (self.settings.strength or 18) * (dt or 0.016))
+	local step = math.min(1.0, (self.settings.strength or 20) * (dt or 0.016))
 
-	cam_base._camera_properties.spin = cur_yaw + dy * step
-	cam_base._camera_properties.pitch = math.clamp(cur_pitch + dp * step, -85, 85)
+	local new_yaw = cur_yaw + dy * step
+	local new_pitch = math.clamp(cur_pitch + dp * step, -85, 85)
+	cam_base._camera_properties.spin = new_yaw
+	cam_base._camera_properties.pitch = new_pitch
+
+	if cam_base._output_data then
+		local new_rot = Rotation(new_yaw, new_pitch, 0)
+		cam_base._output_data.rotation = new_rot
+		if cam and cam.set_rotation then
+			cam:set_rotation(new_rot)
+		end
+	end
 end
 
 AA:load_settings()

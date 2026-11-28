@@ -4,7 +4,7 @@
 	"description": "Auxiliar de mira casual estilo console/CoD: encaixa suavemente a mira no alvo ao mirar (ADS) com verificacao de linha de visao e menu configuravel.",
 	"author": "DG",
 	"contact": "https://github.com/dgmods-pd2/AimAssist",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"priority": 1,
 	"color": "0.2 0.85 0.4",
 	"updates": [
